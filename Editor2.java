@@ -10,7 +10,18 @@ import java.awt.Color;
 public class Editor2 {
 
 	public static void main (String[] args){
+		String fileName = args[0];
+    	int targetWidth = Integer.parseInt(args[1]);
+    	int targetHeight = Integer.parseInt(args[2]);
 		//// Replace this comment with your code.
-		//// This function is similar to the main function of Editor1.java			
+		//// This function is similar to the main function of Editor1.java
+		Color[][] sourceImage = Runigram.read(fileName);
+		Color[][] scaledImage = Runigram.scaled(sourceImage, targetWidth, targetHeight);
+		Runigram.setCanvas(sourceImage);
+    	Runigram.display(sourceImage);
+		StdDraw.pause(3000);
+		
+		Runigram.setCanvas(scaledImage);
+    	Runigram.display(scaledImage);
 	}
 }

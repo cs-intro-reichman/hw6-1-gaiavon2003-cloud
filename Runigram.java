@@ -35,12 +35,21 @@ public class Runigram {
 		in.readInt();
 		// Creates the image array
 		Color[][] image = new Color[numRows][numCols];
+		for (int i = 0; i< numRows; i++){
+			for( int j = 0 ; j< numCols; j++){
+				int r = in.readInt();
+				int g = in.readInt();
+				int b = in.readInt();
+
+				image[i][j]= new Color(r,g,b);
+			}
+		}
 		// Reads the RGB values from the file into the image array. 
 		// For each pixel (i,j), reads 3 values from the file,
 		// creates from the 3 colors a new Color object, and 
 		// makes pixel (i,j) refer to that object.
 		//// Replace the following statement with your code.
-		return null;
+		return image;
 	}
 
     // Prints the RGB values of a given color.
@@ -59,6 +68,12 @@ public class Runigram {
 	// we can apply the function and then use this function to print the resulting image.
 	private static void print(Color[][] image) {
 		//// Replace this comment with your code
+		for ( int i = 0; i< image.length; i++){
+			for (int j = 0; j < image[i].length; j++){
+				print(image[i][j]);
+			}
+			System.out.println();
+		}
 		//// Notice that all you have to so is print every element (i,j) of the array using the print(Color) function.
 	}
 	
@@ -67,7 +82,15 @@ public class Runigram {
 	 */
 	public static Color[][] flippedHorizontally(Color[][] image) {
 		//// Replace the following statement with your code
-		return null;
+		int m = image.length;
+		int n = image[0].length;
+		Color[][] flipped = new Color[m][n];
+		for (int i = 0; i< m; i++){
+			for(int j = 0; j< n; j++){
+				flipped[i][j]= image[i][n-1-j];
+			}
+		}
+		return flipped;
 	}
 	
 	/**
@@ -75,7 +98,15 @@ public class Runigram {
 	 */
 	public static Color[][] flippedVertically(Color[][] image){
 		//// Replace the following statement with your code
-		return null;
+		int m = image.length;
+		int n = image[0].length;
+		Color[][] flippedv = new Color[m][n];
+		for (int i = 0; i< m; i++){
+			for(int j = 0; j< n; j++){
+				flippedv[i][j]= image[m-1-i][j];
+			}
+		}
+		return flippedv;
 	}
 	
 	// Computes the luminance of the RGB values of the given pixel, using the formula 
@@ -83,7 +114,13 @@ public class Runigram {
 	// the three values r = lum, g = lum, b = lum.
 	private static Color luminance(Color pixel) {
 		//// Replace the following statement with your code
-		return null;
+		int r = pixel.getRed();
+    	int g = pixel.getGreen();
+    	int b = pixel.getBlue();
+		int lum = (int) (0.299 * r + 0.587 * g + 0.114 * b);
+		Color gray = new Color(lum, lum, lum);
+
+		return gray;
 	}
 	
 	/**
@@ -91,7 +128,16 @@ public class Runigram {
 	 */
 	public static Color[][] grayScaled(Color[][] image) {
 		//// Replace the following statement with your code
-		return null;
+		int numCols = image[0].length;
+		int numRows = image.length;
+		Color[][] grayimage = new Color[numRows][numCols];
+		for( int i = 0; i< numRows; i++){
+			for(int j=0; j< numCols; j++){
+				grayimage[i][j]= luminance(image[i][j]);
+			}
+		}
+
+		return grayimage;
 	}	
 	
 	/**
@@ -100,7 +146,17 @@ public class Runigram {
 	 */
 	public static Color[][] scaled(Color[][] image, int width, int height) {
 		//// Replace the following statement with your code
-		return null;
+		int h0 = image.length;
+		int w0 = image[0].length;
+		Color[][] scaledImage = new Color[height][width];
+		for (int i = 0; i < height; i++){
+			for( int j =0; j< width; j++){
+				int sourceRow = (int) (i * ((double) h0 / height));
+				int sourceCol = (int) (j * ((double) w0 / width));
+				scaledImage[i][j] = image[sourceRow][sourceCol];
+			}
+		}
+		return scaledImage;
 	}
 	
 	/**
@@ -111,7 +167,10 @@ public class Runigram {
 	 */
 	public static Color blend(Color c1, Color c2, double alpha) {
 		//// Replace the following statement with your code
-		return null;
+		int r = (int) (alpha * c1.getRed() + (1 - alpha) * c2.getRed());
+		int g = (int) (alpha * c1.getGreen() + (1 - alpha) * c2.getGreen());
+		int b = (int) (alpha * c1.getBlue() + (1 - alpha) * c2.getBlue());
+		return new Color(r, g, b);
 	}
 	
 	/**
@@ -122,7 +181,15 @@ public class Runigram {
 	 */
 	public static Color[][] blend(Color[][] image1, Color[][] image2, double alpha) {
 		//// Replace the following statement with your code
-		return null;
+		int numRows = image1.length;
+    	int numCols = image1[0].length;
+		Color[][] blendedImage = new Color[numRows][numCols];
+		for (int i = 0; i < numRows; i++){
+			for( int j = 0; j< numCols; j++){
+				blendedImage[i][j] = blend(image1[i][j], image2[i][j], alpha);
+			}
+		}
+		return blendedImage;
 	}
 
 	/**
@@ -133,6 +200,15 @@ public class Runigram {
 	 */
 	public static void morph(Color[][] source, Color[][] target, int n) {
 		//// Replace this comment with your code
+		if (source.length != target.length || source[0].length != target[0].length){
+			target = scaled(target, source[0].length, source.length);
+		}
+		for (int i = 0; i <= n; i++){
+			double alpha = (double) (n - i) / n;
+			Color[][] blended = blend(source, target, alpha);
+			display(blended);
+			StdDraw.pause(500);
+		}
 	}
 	
 	/** Creates a canvas for the given image. */
